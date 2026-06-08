@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>$DMSOL — Dark Mamba SOL</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --black: #000000;
+    --deep: #050a05;
+    --green: #00ff41;
+    --green-dim: #00c832;
+    --green-glow: rgba(0,255,65,0.18);
+    --green-faint: rgba(0,255,65,0.06);
+    --white: #e8ffe8;
+    --grey: #2a2a2a;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Space Mono', monospace;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 999; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    opacity: 0.4;
+  }
+  body::after {
+    content: '';
+    position: fixed; inset: 0; z-index: 998; pointer-events: none;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,255,65,0.015) 2px, rgba(0,255,65,0.015) 4px);
+  }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 40px;
+    border-bottom: 1px solid rgba(0,255,65,0.12);
+    backdrop-filter: blur(20px);
+    background: rgba(0,0,0,0.7);
+    animation: fadeDown 0.8s ease both;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem; color: var(--green);
+    letter-spacing: 3px; text-shadow: 0 0 20px var(--green);
+  }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(232,255,232,0.6); text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--green); text-shadow: 0 0 10px var(--green); }
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; padding: 100px 24px 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0,255,65,0.08) 0%, transparent 70%);
+    animation: pulse 4s ease-in-out infinite; pointer-events: none;
+  }
+  .hero-grid {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(rgba(0,255,65,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,255,65,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+  }
+  .hero-tag {
+    font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--green); border: 1px solid rgba(0,255,65,0.35);
+    padding: 6px 16px; border-radius: 2px; margin-bottom: 28px;
+    animation: fadeUp 0.8s 0.2s ease both; background: rgba(0,255,65,0.05);
+  }
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 16vw, 12rem);
+    line-height: 0.88; letter-spacing: 4px; color: var(--white);
+    animation: fadeUp 0.9s 0.35s ease both;
+  }
+  h1 span { color: var(--green); text-shadow: 0 0 40px rgba(0,255,65,0.6), 0 0 80px rgba(0,255,65,0.2); }
+  .hero-sub {
+    font-size: clamp(0.75rem, 2vw, 1rem); color: rgba(232,255,232,0.5);
+    max-width: 480px; line-height: 1.8; margin-top: 24px;
+    animation: fadeUp 1s 0.5s ease both;
+  }
+  .hero-btns {
+    display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+    margin-top: 44px; animation: fadeUp 1s 0.65s ease both;
+  }
+  .btn-primary {
+    background: var(--green); color: var(--black);
+    font-family: 'Space Mono', monospace; font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase; padding: 14px 32px;
+    border: none; border-radius: 2px; cursor: pointer; text-decoration: none;
+    transition: all 0.2s; box-shadow: 0 0 20px rgba(0,255,65,0.4);
+  }
+  .btn-primary:hover { background: var(--white); box-shadow: 0 0 40px rgba(0,255,65,0.6); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--green);
+    font-family: 'Space Mono', monospace; font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase; padding: 13px 32px;
+    border: 1px solid rgba(0,255,65,0.5); border-radius: 2px; cursor: pointer;
+    text-decoration: none; transition: all 0.2s;
+  }
+  .btn-outline:hover { background: var(--green-faint); border-color: var(--green); box-shadow: 0 0 20px rgba(0,255,65,0.2); transform: translateY(-2px); }
+  .countdown-section {
+    padding: 60px 24px; text-align: center;
+    border-top: 1px solid rgba(0,255,65,0.1); border-bottom: 1px solid rgba(0,255,65,0.1);
+    background: var(--green-faint);
+  }
+  .countdown-label { font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase; color: var(--green); margin-bottom: 20px; }
+  .countdown-grid { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+  .countdown-box { display: flex; flex-direction: column; align-items: center; min-width: 80px; }
+  .countdown-num { font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem; color: var(--green); text-shadow: 0 0 30px rgba(0,255,65,0.5); line-height: 1; }
+  .countdown-unit { font-size: 0.55rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(232,255,232,0.4); margin-top: 4px; }
+  .countdown-sep { font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem; color: rgba(0,255,65,0.3); line-height: 1; align-self: flex-start; margin-top: 4px; }
+  .stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px; background: rgba(0,255,65,0.08); margin: 80px 0;
+    border: 1px solid rgba(0,255,65,0.1);
+  }
+  .stat-item { background: var(--black); padding: 44px 32px; text-align: center; transition: background 0.3s; }
+  .stat-item:hover { background: var(--green-faint); }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 3rem; color: var(--green); text-shadow: 0 0 20px rgba(0,255,65,0.4); }
+  .stat-label { font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(232,255,232,0.4); margin-top: 6px; }
+  .section { max-width: 1100px; margin: 0 auto; padding: 80px 24px; }
+  .section-label { font-size: 0.6rem; letter-spacing: 5px; text-transform: uppercase; color: var(--green); margin-bottom: 12px; }
+  .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1; margin-bottom: 48px; }
+  .token-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2px; background: rgba(0,255,65,0.06); }
+  .token-item { background: var(--black); padding: 32px 28px; border-left: 3px solid transparent; transition: all 0.3s; }
+  .token-item:hover { border-left-color: var(--green); background: var(--green-faint); }
+  .token-pct { font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem; color: var(--green); text-shadow: 0 0 20px rgba(0,255,65,0.3); line-height: 1; }
+  .token-name { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; margin: 8px 0 6px; color: var(--white); }
+  .token-desc { font-size: 0.65rem; color: rgba(232,255,232,0.4); line-height: 1.7; }
+  .manifesto { border-left: 3px solid var(--green); padding: 40px 48px; background: var(--green-faint); margin: 80px 0; position: relative; overflow: hidden; }
+  .manifesto::before { content: '"'; position: absolute; top: -20px; left: 20px; font-family: 'Bebas Neue'; font-size: 12rem; color: rgba(0,255,65,0.05); line-height: 1; pointer-events: none; }
+  .manifesto p { font-family: 'Syne', sans-serif; font-size: clamp(1.1rem, 2.5vw, 1.5rem); line-height: 1.7; font-weight: 400; color: rgba(232,255,232,0.85); position: relative; z-index: 1; }
+  .manifesto p strong { color: var(--green); font-weight: 700; }
+  .roadmap { list-style: none; position: relative; padding-left: 32px; }
+  .roadmap::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: linear-gradient(to bottom, var(--green), transparent); }
+  .roadmap li { position: relative; padding: 0 0 40px 24px; }
+  .roadmap li::before { content: ''; position: absolute; left: -5px; top: 6px; width: 10px; height: 10px; background: var(--black); border: 2px solid var(--green); border-radius: 50%; }
+  .roadmap li.done::before { background: var(--green); }
+  .roadmap-phase { font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; color: var(--green); margin-bottom: 6px; }
+  .roadmap-title { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+  .roadmap-desc { font-size: 0.7rem; color: rgba(232,255,232,0.45); line-height: 1.7; }
+  .cta-section { text-align: center; padding: 100px 24px; background: var(--green-faint); border-top: 1px solid rgba(0,255,65,0.12); position: relative; overflow: hidden; }
+  .cta-section::before { content: '$DMSOL'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-family: 'Bebas Neue'; font-size: 20vw; color: rgba(0,255,65,0.03); white-space: nowrap; pointer-events: none; user-select: none; letter-spacing: 8px; }
+  .cta-section h2 { font-family: 'Bebas Neue'; font-size: clamp(2.5rem, 7vw, 6rem); line-height: 1; margin-bottom: 16px; position: relative; }
+  .cta-section p { color: rgba(232,255,232,0.5); font-size: 0.8rem; margin-bottom: 40px; position: relative; }
+  footer { border-top: 1px solid rgba(0,255,65,0.1); padding: 32px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  .footer-logo { font-family: 'Bebas Neue'; font-size: 1.2rem; color: rgba(0,255,65,0.6); letter-spacing: 3px; }
+  .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+  .footer-links a { font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(232,255,232,0.3); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--green); }
+  .footer-note { font-size: 0.6rem; color: rgba(232,255,232,0.2); }
+  .ticker-wrap { overflow: hidden; border-top: 1px solid rgba(0,255,65,0.12); border-bottom: 1px solid rgba(0,255,65,0.12); background: rgba(0,255,65,0.03); padding: 10px 0; }
+  .ticker { display: flex; gap: 60px; white-space: nowrap; animation: ticker 18s linear infinite; }
+  .ticker span { font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(0,255,65,0.5); }
+  .ticker span.dot { color: var(--green); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes pulse { 0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; } 50% { transform: translate(-50%, -50%) scale(1.15); opacity: 0.7; } }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+  .blink { animation: blink 1s step-end infinite; }
+  @media (max-width: 600px) { nav { padding: 14px 20px; } .nav-links { display: none; } .manifesto { padding: 28px 24px; } footer { flex-direction: column; text-align: center; } }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">$DMSOL</div>
+  <ul class="nav-links">
+    <li><a href="#tokenomics">Tokenomics</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#community">Community</a></li>
+  </ul>
+  <a href="#buy" class="btn-primary" style="padding:10px 22px;font-size:0.65rem;">Buy $DMSOL</a>
+</nav>
+<div class="ticker-wrap" style="margin-top:64px;">
+  <div class="ticker">
+    <span>$DMSOL</span><span class="dot">●</span><span>Dark Mamba SOL</span><span class="dot">●</span>
+    <span>Launching Aug 15, 2026</span><span class="dot">●</span><span>Solana Network</span><span class="dot">●</span>
+    <span>1 Billion Supply</span><span class="dot">●</span><span>Community First</span><span class="dot">●</span>
+    <span>$DMSOL</span><span class="dot">●</span><span>Dark Mamba SOL</span><span class="dot">●</span>
+    <span>Launching Aug 15, 2026</span><span class="dot">●</span><span>Solana Network</span><span class="dot">●</span>
+    <span>1 Billion Supply</span><span class="dot">●</span><span>Community First</span><span class="dot">●</span>
+  </div>
+</div>
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-tag">▶ Launching August 15, 2026 on Solana</div>
+  <h1>DARK<br/><span>MAMBA</span><br/>SOL</h1>
+  <p class="hero-sub">The most dangerous meme coin on Solana. Built by the community. Driven by conviction. <span style="color:var(--green)">No rugs. No games.</span> Just pure alpha.</p>
+  <div class="hero-btns">
+    <a href="#buy" class="btn-primary">🐍 Buy on Launch Day</a>
+    <a href="#community" class="btn-outline">Join Community</a>
+  </div>
+</section>
+<div class="countdown-section" id="countdown-section">
+  <div class="countdown-label">▶ Launch Countdown — August 15, 2026</div>
+  <div class="countdown-grid">
+    <div class="countdown-box"><div class="countdown-num" id="cd-days">00</div><div class="countdown-unit">Days</div></div>
+    <div class="countdown-sep">:</div>
+    <div class="countdown-box"><div class="countdown-num" id="cd-hours">00</div><div class="countdown-unit">Hours</div></div>
+    <div class="countdown-sep">:</div>
+    <div class="countdown-box"><div class="countdown-num" id="cd-mins">00</div><div class="countdown-unit">Minutes</div></div>
+    <div class="countdown-sep">:</div>
+    <div class="countdown-box"><div class="countdown-num" id="cd-secs">00</div><div class="countdown-unit">Seconds</div></div>
+  </div>
+</div>
+<div style="max-width:1100px;margin:0 auto;padding:0 24px;">
+  <div class="stats">
+    <div class="stat-item"><div class="stat-num">1B</div><div class="stat-label">Total Supply</div></div>
+    <div class="stat-item"><div class="stat-num">0%</div><div class="stat-label">Dev Tax</div></div>
+    <div class="stat-item"><div class="stat-num">SOL</div><div class="stat-label">Network</div></div>
+    <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Community</div></div>
+  </div>
+</div>
+<div style="max-width:1100px;margin:0 auto;padding:0 24px;">
+  <div class="manifesto">
+    <p>The mamba doesn't wait. It <strong>strikes with precision</strong>. $DMSOL isn't just a token — it's a movement for people who are <strong>tired of waiting for permission</strong> to build wealth. Built on Solana. Powered by India. <strong>Seen by the world.</strong></p>
+  </div>
+</div>
+<section class="section" id="tokenomics">
+  <div class="section-label">▶ 02 / Tokenomics</div>
+  <h2 class="section-title">Supply<br/><span style="color:var(--green)">Distribution</span></h2>
+  <div class="token-grid">
+    <div class="token-item"><div class="token-pct">40%</div><div class="token-name">Liquidity Pool</div><div class="token-desc">Locked forever. Ensures stable trading from day one.</div></div>
+    <div class="token-item"><div class="token-pct">30%</div><div class="token-name">Community Airdrop</div><div class="token-desc">Rewarding early believers, holders & active members.</div></div>
+    <div class="token-item"><div class="token-pct">20%</div><div class="token-name">Burn Reserve</div><div class="token-desc">Regular burns to reduce supply and increase scarcity.</div></div>
+    <div class="token-item"><div class="token-pct">10%</div><div class="token-name">Team & Dev</div><div class="token-desc">Vested over 12 months. Zero immediate dump risk.</div></div>
+  </div>
+</section>
+<section class="section" id="roadmap">
+  <div class="section-label">▶ 03 / Roadmap</div>
+  <h2 class="section-title">The<br/><span style="color:var(--green)">Mission</span></h2>
+  <ul class="roadmap">
+    <li class="done"><div class="roadmap-phase">Phase 01 — Complete</div><div class="roadmap-title">Foundation Built</div><div class="roadmap-desc">Website launched. Social media presence established. Community channels active. $INRD deployed on Solana.</div></li>
+    <li class="done"><div class="roadmap-phase">Phase 02 — In Progress</div><div class="roadmap-title">Pre-Launch Hype</div><div class="roadmap-desc">Twitter/X growth campaign. YouTube Shorts going live. Jupiter VRFD verification submitted. Telegram community building.</div></li>
+    <li><div class="roadmap-phase">Phase 03 — Aug 15, 2026</div><div class="roadmap-title">$DMSOL Launch Day</div><div class="roadmap-desc">Token live on Solana. Raydium liquidity added. Airdrop distribution begins. Full community takeover.</div></li>
+    <li><div class="roadmap-phase">Phase 04 — Post Launch</div><div class="roadmap-title">DexScreener & Exchange Listings</div><div class="roadmap-desc">CoinGecko listing. Trending campaigns. Influencer partnerships. Community-driven burn events.</div></li>
+  </ul>
+</section>
+<section class="cta-section" id="community">
+  <h2 style="position:relative;">JOIN THE<br/><span style="color:var(--green)">MAMBA ARMY</span></h2>
+  <p style="position:relative;">The snake is ready to strike. Are you in?</p>
+  <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;margin-bottom:48px;" id="buy">
+    <a href="https://twitter.com/DarkMambaSOL" target="_blank" class="btn-primary">𝕏 Twitter / X</a>
+    <a href="https://t.me/DMSOLFounder" target="_blank" class="btn-outline">📢 Telegram</a>
+    <a href="https://www.youtube.com/@DarkmambaSol" target="_blank" class="btn-outline">▶ YouTube</a>
+  </div>
+  <div style="position:relative;max-width:700px;margin:0 auto;">
+    <div style="font-size:0.6rem;letter-spacing:4px;text-transform:uppercase;color:rgba(0,255,65,0.5);margin-bottom:20px;">▶ Coming After Launch</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;">
+      <div style="border:1px dashed rgba(0,255,65,0.2);padding:20px 16px;border-radius:2px;background:rgba(0,255,65,0.03);"><div style="font-size:1.2rem;margin-bottom:8px;">🪙</div><div style="font-size:0.7rem;font-weight:700;color:var(--white);margin-bottom:4px;">Buy $DMSOL</div><div style="font-size:0.6rem;color:rgba(0,255,65,0.45);letter-spacing:1px;">AVAILABLE AFTER LAUNCH</div></div>
+      <div style="border:1px dashed rgba(0,255,65,0.2);padding:20px 16px;border-radius:2px;background:rgba(0,255,65,0.03);"><div style="font-size:1.2rem;margin-bottom:8px;">📊</div><div style="font-size:0.7rem;font-weight:700;color:var(--white);margin-bottom:4px;">DexScreener</div><div style="font-size:0.6rem;color:rgba(0,255,65,0.45);letter-spacing:1px;">AVAILABLE AFTER LAUNCH</div></div>
+      <div style="border:1px dashed rgba(0,255,65,0.2);padding:20px 16px;border-radius:2px;background:rgba(0,255,65,0.03);"><div style="font-size:1.2rem;margin-bottom:8px;">🪂</div><div style="font-size:0.7rem;font-weight:700;color:var(--white);margin-bottom:4px;">Airdrop Claim</div><div style="font-size:0.6rem;color:rgba(0,255,65,0.45);letter-spacing:1px;">AVAILABLE AFTER LAUNCH</div></div>
+      <div style="border:1px dashed rgba(0,255,65,0.2);padding:20px 16px;border-radius:2px;background:rgba(0,255,65,0.03);"><div style="font-size:1.2rem;margin-bottom:8px;">🔥</div><div style="font-size:0.7rem;font-weight:700;color:var(--white);margin-bottom:4px;">Token Burn Tracker</div><div style="font-size:0.6rem;color:rgba(0,255,65,0.45);letter-spacing:1px;">AVAILABLE AFTER LAUNCH</div></div>
+      <div style="border:1px dashed rgba(0,255,65,0.2);padding:20px 16px;border-radius:2px;background:rgba(0,255,65,0.03);"><div style="font-size:1.2rem;margin-bottom:8px;">📋</div><div style="font-size:0.7rem;font-weight:700;color:var(--white);margin-bottom:4px;">Contract Address</div><div style="font-size:0.6rem;color:rgba(0,255,65,0.45);letter-spacing:1px;">AVAILABLE AFTER LAUNCH</div></div>
+      <div style="border:1px dashed rgba(0,255,65,0.2);padding:20px 16px;border-radius:2px;background:rgba(0,255,65,0.03);"><div style="font-size:1.2rem;margin-bottom:8px;">🌐</div><div style="font-size:0.7rem;font-weight:700;color:var(--white);margin-bottom:4px;">CoinGecko Listing</div><div style="font-size:0.6rem;color:rgba(0,255,65,0.45);letter-spacing:1px;">AVAILABLE AFTER LAUNCH</div></div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="footer-logo">$DMSOL — Dark Mamba SOL</div>
+  <div class="footer-links">
+    <a href="https://twitter.com/DarkMambaSOL" target="_blank">𝕏 Twitter</a>
+    <a href="https://t.me/DMSOLFounder" target="_blank">Telegram</a>
+    <a href="https://www.youtube.com/@DarkmambaSol" target="_blank">YouTube</a>
+    <a href="https://twitter.com/DMSOLFounder" target="_blank">Founder</a>
+  </div>
+  <div class="footer-note">Not financial advice. DYOR.<span class="blink">_</span></div>
+</footer>
+<script>
+  function updateCountdown() {
+    const launch = new Date('2026-08-15T00:00:00');
+    const now = new Date();
+    const diff = launch - now;
+    if (diff <= 0) { document.getElementById('cd-days').textContent='00'; document.getElementById('cd-hours').textContent='00'; document.getElementById('cd-mins').textContent='00'; document.getElementById('cd-secs').textContent='00'; return; }
+    const d = Math.floor(diff / (1000*60*60*24));
+    const h = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+    const m = Math.floor((diff % (1000*60*60)) / (1000*60));
+    const s = Math.floor((diff % (1000*60)) / 1000);
+    document.getElementById('cd-days').textContent = String(d).padStart(2,'0');
+    document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-mins').textContent = String(m).padStart(2,'0');
+    document.getElementById('cd-secs').textContent = String(s).padStart(2,'0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+  const observer = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; } }); }, { threshold: 0.1 });
+  document.querySelectorAll('.token-item, .stat-item, .roadmap li').forEach(el => { el.style.opacity='0'; el.style.transform='translateY(24px)'; el.style.transition='opacity 0.6s ease, transform 0.6s ease'; observer.observe(el); });
+</script>
+</body>
+  </html>
